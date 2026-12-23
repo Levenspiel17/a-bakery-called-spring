@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a-bakery-called-spring.vercel.app/sitemap.xml
