@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Build the static site for 《A Bakery Called Spring》 (Hearthline #1) by Vivienne Seo.
 
+v2 — warm winter magazine redesign (2026-12-24).
+
 Reads:
   content/prologue.md  — the original free prologue
 Generates:
   index.html · 404.html · robots.txt · sitemap.xml
 CSS and JS live in assets/style.css and assets/site.js (hand written).
+Images live in assets/ (see prepare_assets.py for the WebP conversions).
 """
 from pathlib import Path
 import html
@@ -74,83 +77,7 @@ def load_prologue():
 PROLOGUE_TITLE, PROLOGUE_DATELINE, PROLOGUE_PARAS, PROLOGUE_WORDS = load_prologue()
 
 
-# ---------------------------------------------------------------- recipes ----
-RECIPES = [
-    {
-        "id": "snow-buns",
-        "tag": "Recipe card 01 · Bom Bakery",
-        "title": "Grandmother's Snow Buns",
-        "korean": "Snow buns — the winter bread of Main Street",
-        "sub": "Soft steamed buns filled with sweet red bean and dusted, still warm, with toasted rice flour — snow on a bun.",
-        "meta": ["Makes 12", "2 hr 30 min", "Steamed"],
-        "groups": [
-            ("Dough", [
-                "3 cups (375 g) all-purpose flour",
-                "2¼ tsp (7 g) instant yeast",
-                "2 tbsp sugar",
-                "1 tsp fine salt",
-                "1 cup (240 ml) warm whole milk",
-                "2 tbsp unsalted butter, softened",
-                "1 egg, lightly beaten",
-            ]),
-            ("Filling & snow", [
-                "1 cup (220 g) sweet red bean paste",
-                "2 tbsp toasted rice flour, for dusting (or fine rice flour)",
-            ]),
-        ],
-        "steps": [
-            "Warm the milk to just above body temperature (about 110 °F / 43 °C). Stir in the yeast and sugar and let it stand 8 minutes, until foamy.",
-            "Whisk the flour and salt in a wide bowl. Pour in the milk, add the egg and butter, and mix until a shaggy dough forms.",
-            "Knead on a floured bench 8–10 minutes, until smooth and elastic. Cover and rest in a warm place 60–75 minutes, until doubled.",
-            "Punch down. Divide into 12 pieces and flatten each into a 3-inch round. Set 1 tbsp of red bean paste in the centre and pinch the seam tightly closed.",
-            "Set seam-side down on squares of parchment, cover loosely, and proof 30 minutes.",
-            "Arrange the buns in a steamer over gently boiling water. Steam 15 minutes — don't lift the lid early.",
-            "Rest on a rack for 2 minutes, then dust generously with toasted rice flour while warm. Serve hot, with barley tea if you have it.",
-        ],
-        "note": "“Don't be greedy at the seam,” Halmoni wrote on the back of the card. “A snow bun should sit heavy in the hand, not burst in the steam.”",
-        "bakers": "No steamer? Bake at 350 °F / 180 °C for 18–20 minutes. They will be snow bread, not snow buns — still worth it.",
-    },
-    {
-        "id": "yuja-cream-brioche",
-        "tag": "Recipe card 02 · Bom Bakery",
-        "title": "Warm Yuja Cream Brioche",
-        "korean": "A sunny bun for the morning after the longest night",
-        "sub": "Pillowy brioche split and filled with whipped yuja cream — sharp, bright, and best eaten standing at the window.",
-        "meta": ["Makes 8", "3 hr 30 min incl. rises", "Baked at 350 °F / 180 °C"],
-        "groups": [
-            ("Brioche", [
-                "2½ cups (315 g) bread flour",
-                "2¼ tsp (7 g) instant yeast",
-                "3 tbsp sugar",
-                "½ tsp fine salt",
-                "3 eggs",
-                "¼ cup (60 ml) warm whole milk",
-                "½ cup (113 g) cold unsalted butter, cubed",
-            ]),
-            ("Yuja cream", [
-                "4 oz (113 g) cream cheese, softened",
-                "1/3 cup (40 g) powdered sugar",
-                "3 tbsp yuja (citron) marmalade, plus extra for finishing",
-                "½ tsp vanilla extract",
-                "½ cup (120 ml) cold heavy cream",
-            ]),
-        ],
-        "steps": [
-            "Mix the flour, yeast, sugar and salt in a stand mixer with a dough hook. Add the eggs and milk and knead 5 minutes.",
-            "Add the cold butter one cube at a time, kneading 10–12 minutes more, until the dough pulls clean from the bowl.",
-            "Cover and rise 90 minutes, until doubled. Chill 30 minutes for easier shaping.",
-            "Divide into 8 smooth rolls and set them in a buttered pan. Prove 45 minutes.",
-            "Bake at 350 °F / 180 °C for 22–25 minutes, until deep gold. Cool completely.",
-            "For the cream: beat the cream cheese, powdered sugar, yuja marmalade and vanilla until smooth. Add the cold cream and whip to soft peaks.",
-            "Split each bun across the top, spoon or pipe in the cream, and finish with a little marmalade loosened with warm water. Serve slightly warm.",
-        ],
-        "note": "“Yuja peel is bitter,” Halmoni said. “So should the cream taste like a window opened in the middle of winter.”",
-        "bakers": "The buns freeze well, unfilled, for up to a month. Thaw, warm 4 minutes in a low oven, and fill just before serving.",
-    },
-]
-
-
-# ------------------------------------------------------------------- cast ----
+# ---------------------------------------------------------------- icons ------
 ICONS = {
     "whisk": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4v11"/><path d="M18.5 15c0 11 2.2 19 5.5 19s5.5-8 5.5-19"/><path d="M21 15c0 9 1.2 16 3 19"/><path d="M27 15c0 9-1.2 16-3 19"/><path d="M17 15h14"/></svg>',
     "key": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="24" r="7.5"/><path d="M22.5 24H43"/><path d="M36 24v8"/><path d="M42 24v5"/></svg>',
@@ -159,67 +86,76 @@ ICONS = {
     "mic": '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="17" y="5" width="14" height="23" rx="7"/><path d="M11 23c0 8 6 13 13 13s13-5 13-13"/><path d="M24 36v7"/><path d="M17 43h14"/><path d="M21 12h6"/><path d="M21 17h6"/></svg>',
 }
 
+
+# ------------------------------------------------------------------ cast -----
 CAST = [
     {
-        "id": "mira",
-        "monogram": "MC",
-        "name": "Mira Cho",
-        "role": "29 · Pastry chef · Born in Hearthline, made in Seattle",
+        "id": "mira", "monogram": "MC", "name": "Mira Cho", "icon": "whisk",
         "tag": "The one who left",
-        "line": "Grumpy on the outside, exact on the inside — she shows love by feeding people, and “I'm fine” is one of her five most-used sentences.",
-        "likes": "Red bean, yuja peel, and a kitchen at five in the morning",
-        "habit": "Makes a list before she has finished waking up",
-        "episode": "At nineteen she left Hearthline with a culinary scholarship, a duffel bag, and a notebook her halmoni had filled in two languages. In Seattle she built the seasonal pastry program at Alder &amp; Vine — and when the group was sold and her menu was cut to one line on a cost sheet, she did not argue. She went home, preheated the oven, and baked until two in the morning.",
-        "icon": "whisk",
+        "role": "29 · Pastry chef · Born in Hearthline, made in Seattle",
+        "hook": "Grumpy on the outside, exact on the inside — she shows love by feeding people.",
     },
     {
-        "id": "grady",
-        "monogram": "GH",
-        "name": "Grady Hale",
-        "role": "31 · Hardware store owner · Host of The Long Night, 88.7 The Hearth",
+        "id": "grady", "monogram": "GH", "name": "Grady Hale", "icon": "key",
         "tag": "The one who stayed",
-        "line": "Sunshine with a toolbox — he makes a favor sound like a natural law and jokes his way out of the hard questions.",
-        "likes": "A repair that outlasts the week; knowing everyone's coffee order",
-        "habit": "Says “That'll hold till spring” — and means it till spring",
-        "episode": "He was accepted to an audio engineering school at nineteen and gave it up when his father had a first heart attack; the letter is still in a drawer at Hale Hardware. By day he copies keys and coaxes old lamps back to life, and on Tuesday and Friday nights he drives up to the studio at the old Grange school annex. He can tell what's wrong with an engine by listening to it for five seconds.",
-        "icon": "key",
+        "role": "31 · Hale Hardware · Host of The Long Night, 88.7 The Hearth",
+        "hook": "Sunshine with a toolbox — he makes a favor sound like a natural law.",
     },
     {
-        "id": "halmoni",
-        "monogram": "YH",
-        "name": "Young-hee Cho — “Halmoni”",
-        "role": "Founder of Bom Bakery · 14 Main Street, since 1987",
+        "id": "halmoni", "monogram": "YH", "name": "Young-hee Cho — “Halmoni”", "icon": "jar",
         "tag": "The one who started it",
-        "line": "Square-handed, unsentimental, and the reason an entire town knows how to say the word for spring.",
-        "likes": "A starter jar older than her granddaughter; feeding the whole street on the darkest day of the year",
-        "habit": "Leaves notes on the counter in a mix of Hangul and English — and keeps every order on a pink pencil slip",
-        "episode": "She came to Hearthline from Busan in 1982 with two suitcases and a recipe notebook tied shut with string. Five years later she opened a bakery at 14 Main Street and named it Bom — spring — and the town learned to say the word slowly, in her honour. She never trusted a phone to hold a promise; every order went onto a pencil slip, and she claimed she had never lost one.",
-        "icon": "jar",
+        "role": "Founder of Bom Bakery · 14 Main Street, since 1987",
+        "hook": "She sells spring in the darkest month of the year.",
     },
     {
-        "id": "josie",
-        "monogram": "JH",
-        "name": "Josie Hale",
-        "role": "8 · Second grader · Grady's daughter and the town's youngest broadcaster",
+        "id": "josie", "monogram": "JH", "name": "Josie Hale", "icon": "cassette",
         "tag": "The one who tells the truth",
-        "line": "Eight years old and more accurate than most adults — she says the thing everyone else is circling, in one clean sentence.",
-        "likes": "Snow buns; her toy tape recorder, which has its own show",
-        "habit": "Records “broadcasts” on the kitchen counter after bath time — theme song, weather, one question for her stuffed animals",
-        "episode": "She calls her father's radio voice “the voice with the snow on it,” which is, as far as anyone can tell, a compliment. On Sundays she takes the phone into her room to talk to her mother in Denver, and she always dials it herself. She has never once been fooled by a joke told to keep her calm.",
-        "icon": "cassette",
+        "role": "8 · Second grader · The town's youngest broadcaster",
+        "hook": "Eight years old and more accurate than most adults.",
     },
     {
-        "id": "wend",
-        "monogram": "WP",
-        "name": "Wendell “Wend” Pike",
-        "role": "71 · Station operator and engineer · KHTH 88.7 The Hearth since 1980",
+        "id": "wend", "monogram": "WP", "name": "Wendell “Wend” Pike", "icon": "mic",
         "tag": "The one who keeps the line open",
-        "line": "The voice that answers “The line is open” — and refuses, to this day, to replace the old tape answering machine.",
-        "likes": "Vacuum tubes, a good silence before a record ends, cue cards in pencil",
-        "habit": "Answers the studio phone with the same two words, whatever the hour",
-        "episode": "Wend built the station's first studio out of a supply closet and a microphone he had already repaired twice before breakfast. He still drives up Lantern Hill in bad weather to check the transmitter light, and he still writes the weather log by hand. He has kept every cue card since 1980 in a filing cabinet that no longer closes.",
-        "icon": "mic",
+        "role": "71 · Operator & engineer · KHTH 88.7 since 1980",
+        "hook": "The voice that answers “The line is open” — and refuses, to this day, to replace the old tape machine.",
     },
+]
+
+
+# -------------------------------------------------------------- lookbook -----
+PHOTOCARDS = [
+    {"key": "mira-01-winter-editorial", "no": "01", "who": "Mira", "full": "Mira Cho", "season": "Winter",
+     "concept": "Winter Bakery Editorial",
+     "alt": "Mira Cho, seen from behind in a camel coat and cream scarf, walking down snowy Main Street with a paper bag of bread."},
+    {"key": "grady-01-winter-editorial", "no": "02", "who": "Grady", "full": "Grady Hale", "season": "Winter",
+     "concept": "Midnight Radio Editorial",
+     "alt": "Grady Hale in profile under a snowy streetlamp, charcoal turtleneck, wool coat and vintage headphones."},
+    {"key": "mira-02-seoul-hip", "no": "03", "who": "Mira", "full": "Mira Cho", "season": "Seoul",
+     "concept": "Seoul Street-Idol Chic",
+     "alt": "Mira Cho on a neon-lit Seoul side street at dusk, oversized black leather jacket and slick trousers."},
+    {"key": "grady-02-seoul-hip", "no": "04", "who": "Grady", "full": "Grady Hale", "season": "Seoul",
+     "concept": "Hip Idol Off-Duty",
+     "alt": "Grady Hale from behind on a Seoul night street, minimal black bomber jacket, hood and silver earphones."},
+    {"key": "mira-03-summer-breeze", "no": "05", "who": "Mira", "full": "Mira Cho", "season": "Summer",
+     "concept": "Summer Getaway",
+     "alt": "Mira Cho in a white linen dress with a rattan bag on a sunlit beach."},
+    {"key": "grady-03-summer-breeze", "no": "06", "who": "Grady", "full": "Grady Hale", "season": "Summer",
+     "concept": "Summer Afternoon",
+     "alt": "Grady Hale from behind on a beach at sunset, white linen shirt, ivory trousers and a jacket over one shoulder."},
+]
+
+FILTERS = [
+    ("all", "All"), ("mira", "Mira"), ("grady", "Grady"),
+    ("winter", "Winter"), ("seoul", "Seoul"), ("summer", "Summer"),
+]
+
+PREVIEWS = [
+    {"file": "pdf-p1.webp", "no": "01", "title": "Two winter bookmarks",
+     "sub": "The Long Night · Bom, like home with a B", "alt": "Page 1 of the keepsake PDF: two winter bookmarks to cut out."},
+    {"file": "pdf-p2.webp", "no": "02", "title": "Recipe card 01 — Snow Buns",
+     "sub": "Grandmother's Snow Buns · Bom Bakery", "alt": "Page 2 of the keepsake PDF: the Grandmother's Snow Buns recipe card."},
+    {"file": "pdf-p3.webp", "no": "03", "title": "Recipe card 02 — Yuja Cream Brioche",
+     "sub": "Warm Yuja Cream Brioche · Bom Bakery", "alt": "Page 3 of the keepsake PDF: the Warm Yuja Cream Brioche recipe card."},
 ]
 
 
@@ -253,64 +189,70 @@ def track_list(side, tracks):
     return "\n".join(items)
 
 
-# ------------------------------------------------------------------ HTML ----
-def recipe_html(r):
-    groups = []
-    for gname, items in r["groups"]:
-        lis = "".join(f"<li>{html.escape(i)}</li>" for i in items)
-        groups.append(f'<div class="ing-group"><h4>{html.escape(gname)}</h4><ul class="ing-list">{lis}</ul></div>')
-    steps = "".join(f"<li>{html.escape(s)}</li>" for s in r["steps"])
-    meta = "".join(f'<span class="recipe-meta-item">{html.escape(m)}</span>' for m in r["meta"])
+# ------------------------------------------------------------------ HTML -----
+def cast_card(p):
     return f"""
-          <article class="recipe" id="recipe-{r['id']}">
-            <header class="recipe-head">
-              <p class="recipe-tag">{html.escape(r['tag'])}</p>
-              <h3 class="recipe-title">{html.escape(r['title'])}</h3>
-              <p class="recipe-korean">{html.escape(r['korean'])}</p>
-              <p class="recipe-sub">{html.escape(r['sub'])}</p>
-              <p class="recipe-meta">{meta}</p>
-            </header>
-            <div class="recipe-body">
-              <div class="recipe-ing">{''.join(groups)}</div>
-              <div class="recipe-steps-wrap"><h4>Method</h4><ol class="recipe-steps">{steps}</ol></div>
+          <article class="cast-card" id="person-{p['id']}">
+            <div class="cast-top">
+              <span class="cast-monogram" aria-hidden="true">{p['monogram']}</span>
+              <span class="cast-icon" aria-hidden="true">{ICONS[p['icon']]}</span>
             </div>
-            <blockquote class="recipe-note">{r['note']}</blockquote>
-            <p class="recipe-bakers"><strong>Baker's note:</strong> {html.escape(r['bakers'])}</p>
+            <p class="cast-tag">{html.escape(p['tag'])}</p>
+            <h3 class="cast-name">{html.escape(p['name'])}</h3>
+            <p class="cast-role">{html.escape(p['role'])}</p>
+            <p class="cast-hook">{html.escape(p['hook'])}</p>
           </article>"""
 
 
-def person_html(p):
+def photocard(p, idx):
+    tags = f"{p['who'].lower()} {p['season'].lower()}"
     return f"""
-          <article class="person" id="person-{p['id']}">
-            <div class="person-top">
-              <div class="person-stamp" aria-hidden="true"><span class="monogram">{p['monogram']}</span></div>
-              <div class="person-icon" aria-hidden="true">{ICONS[p['icon']]}</div>
-            </div>
-            <p class="person-tag">{html.escape(p['tag'])}</p>
-            <h3 class="person-name">{p['name']}</h3>
-            <p class="person-role">{html.escape(p['role'])}</p>
-            <p class="person-line">{html.escape(p['line'])}</p>
-            <dl class="person-facts">
-              <div><dt>Likes</dt><dd>{html.escape(p['likes'])}</dd></div>
-              <div><dt>Habit</dt><dd>{html.escape(p['habit'])}</dd></div>
-            </dl>
-            <div class="person-episode">
-              <p class="episode-label">Before the story</p>
-              <p>{p['episode']}</p>
-            </div>
-          </article>"""
+          <button type="button" class="photocard" data-lb-group="photocards" data-lb-index="{idx}"
+                  data-tags="{tags}" data-title="{html.escape(p['full'])}" data-sub="Card {p['no']} · {html.escape(p['concept'])}"
+                  aria-label="Open photocard {p['no']}: {html.escape(p['who'])} — {html.escape(p['concept'])}">
+            <span class="photocard-frame">
+              <img src="assets/photocards/{p['key']}.webp" width="1080" height="1350" loading="lazy" alt="{html.escape(p['alt'])}">
+            </span>
+            <span class="photocard-meta">
+              <span class="pc-line"><span class="pc-no">{p['no']}</span><span class="pc-name">{html.escape(p['full'])}</span><span class="pc-season">{html.escape(p['season'])}</span></span>
+              <span class="pc-concept">{html.escape(p['concept'])}</span>
+            </span>
+          </button>"""
+
+
+def preview_card(p, idx):
+    return f"""
+          <figure class="postcard">
+            <button type="button" class="postcard-btn" data-lb-group="postcards" data-lb-index="{idx}"
+                    data-title="{html.escape(p['title'])}" data-sub="Keepsake PDF · Page {p['no']}"
+                    aria-label="Enlarge PDF page {p['no']}: {html.escape(p['title'])}">
+              <img src="assets/previews/{p['file']}" width="980" height="1268" loading="lazy" alt="{html.escape(p['alt'])}">
+              <span class="postcard-zoom" aria-hidden="true">View page</span>
+            </button>
+            <figcaption>
+              <span class="pc-page">Page {p['no']}</span>
+              <strong>{html.escape(p['title'])}</strong>
+              <span>{html.escape(p['sub'])}</span>
+            </figcaption>
+          </figure>"""
 
 
 def build_index():
-    prologue_html = []
-    for i, p in enumerate(PROLOGUE_PARAS):
-        cls = ' class="first-para"' if i == 0 else ""
-        prologue_html.append(f"<p{cls}>{inline_md(p)}</p>")
-    prologue_body = "\n        ".join(prologue_html)
+    leading = PROLOGUE_PARAS[:3]
+    rest = PROLOGUE_PARAS[3:]
     read_min = max(1, round(PROLOGUE_WORDS / 230))
 
-    recipes_html = "".join(recipe_html(r) for r in RECIPES)
-    cast_html = "".join(person_html(p) for p in CAST)
+    lead_html = "\n        ".join(f"<p>{inline_md(p)}</p>" for p in leading)
+    rest_html = "\n        ".join(f"<p>{inline_md(p)}</p>" for p in rest)
+
+    cast_html = "".join(cast_card(p) for p in CAST)
+    photo_html = "".join(photocard(p, i) for i, p in enumerate(PHOTOCARDS))
+    filter_html = "".join(
+        f'<button type="button" class="filter{" is-active" if key == "all" else ""}" data-filter="{key}" '
+        f'aria-pressed="{"true" if key == "all" else "false"}">{label}</button>'
+        for key, label in FILTERS
+    )
+    preview_html = "".join(preview_card(p, i) for i, p in enumerate(PREVIEWS))
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -318,9 +260,9 @@ def build_index():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Bakery Called Spring — A Hearthline Novel by Vivienne Seo</title>
-<meta name="description" content="A Bakery Called Spring: a closed-door small-town winter second chance romance by Vivienne Seo (Hearthline #1). Read the free prologue, bake Halmoni's snow buns, meet the people of Hearthline, and pitch an idea for Hearthline #2. Coming soon on Amazon Kindle & Paperback.">
+<meta name="description" content="A Bakery Called Spring: a closed-door small-town winter second chance romance by Vivienne Seo (Hearthline #1). Read the free prologue, browse the lookbook, print the winter keepsake PDF, and pitch an idea for Hearthline #2. Coming soon on Amazon Kindle & Paperback — December 27, 2026.">
 <meta name="author" content="Vivienne Seo">
-<meta name="theme-color" content="#0a2029">
+<meta name="theme-color" content="#0a1c22">
 <link rel="canonical" href="{SITE_URL}">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="Hearthline">
@@ -340,26 +282,31 @@ def build_index():
 <body>
 <a class="skip-link" href="#book">Skip to content</a>
 
-<header class="site-header" id="top">
+<header class="site-header" id="site-header">
   <div class="header-inner">
     <a class="brand" href="#book" aria-label="A Bakery Called Spring — back to top">
       <span class="brand-mark" aria-hidden="true">B</span>
       <span class="brand-text">A Bakery Called Spring</span>
     </a>
-    <nav class="site-nav" aria-label="Sections of this page">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections of this page">
       <a href="#book">The Book</a>
       <a href="#prologue">Prologue</a>
-      <a href="#people">The People</a>
-      <a href="#keepsakes">Keepsakes</a>
-      <a href="#hearth">88.7 The Hearth</a>
-      <a href="#contest">Pitch #2</a>
+      <a href="#characters">Characters</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#postcards">Postcards</a>
+      <a href="#radio">Radio</a>
+      <a href="#event">Event</a>
     </nav>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
 </header>
 
 <main>
 
-  <!-- 1 · HERO -->
+  <!-- 1 · HERO / THE BOOK -->
   <section class="hero" id="book" aria-labelledby="hero-title">
     <canvas id="snow" class="snow" aria-hidden="true"></canvas>
     <div class="hero-glow" aria-hidden="true"></div>
@@ -368,10 +315,10 @@ def build_index():
         <div class="cover-frame">
           <img src="assets/cover.jpg" width="900" height="1440" alt="Cover of A Bakery Called Spring by Vivienne Seo: a snowy Main Street at blue hour, warm bakery windows, a figure carrying a lantern toward the red light of a hilltop radio tower." fetchpriority="high">
         </div>
-        <figcaption>A Hearthline Novel · Book One · Cover</figcaption>
+        <figcaption>A Hearthline Novel · Book One</figcaption>
       </figure>
       <div class="hero-copy">
-        <p class="eyebrow">A Hearthline Novel · Book One</p>
+        <p class="eyebrow gold">A Hearthline Novel · Book One</p>
         <h1 class="hero-title" id="hero-title">A Bakery Called <span class="script">Spring</span></h1>
         <p class="hero-sub">A Small-Town Winter Second Chance Romance</p>
         <p class="hero-author">by <strong>Vivienne Seo</strong></p>
@@ -384,7 +331,7 @@ def build_index():
         </ul>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#prologue">Read the Prologue</a>
-          <a class="btn btn-secondary" href="#contest">Pitch Hearthline #2 Idea</a>
+          <a class="btn btn-secondary" href="#event">Pitch Hearthline #2 Idea</a>
         </div>
         <p class="launch-pill"><span class="pulse-dot" aria-hidden="true"></span><span>Coming Soon on Amazon Kindle &amp; Paperback</span><span class="pill-sep" aria-hidden="true">·</span><span>Launch day, December 27, 2026</span></p>
       </div>
@@ -394,15 +341,17 @@ def build_index():
     </div>
   </section>
 
-  <!-- 2 · FREE PROLOGUE -->
-  <section class="section prologue" id="prologue" aria-labelledby="prologue-heading">
+  <!-- 2 · FREE PROLOGUE (art background + collapsible paper card) -->
+  <section class="prologue scene" id="prologue" aria-labelledby="prologue-heading">
+    <div class="scene-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="section-head">
-        <p class="eyebrow dark">Free Prologue · Read it right here</p>
-        <h2 id="prologue-heading">Prologue — Before the Second Snow</h2>
-        <p class="section-sub">Five winters before Mira comes home, the town's night radio host takes a call he can't forget. No sign-up, no email — the full prologue is below.</p>
+      <header class="sec-head center light">
+        <p class="eyebrow gold">Free Prologue · Read it right here</p>
+        <h2 id="prologue-heading">Before the <span class="script">Second Snow</span></h2>
+        <p class="lede">Five winters before Mira comes home, the town's night radio host takes a call he can't forget. No sign-up, no email.</p>
       </header>
-      <article class="prologue-card" aria-label="Prologue of A Bakery Called Spring">
+
+      <article class="paper-card prologue-card" aria-label="Prologue of A Bakery Called Spring">
         <div class="paper-head">
           <span class="paper-series">Hearthline #1 · Prologue</span>
           <span class="paper-meta">5 winters before · {PROLOGUE_WORDS:,} words · {read_min} min</span>
@@ -410,73 +359,84 @@ def build_index():
         <h3 class="prologue-title">{html.escape(PROLOGUE_TITLE)}</h3>
         <p class="dateline">{html.escape(PROLOGUE_DATELINE)}</p>
         <div class="prose">
-        {prologue_body}
+        {lead_html}
+        </div>
+        <div class="prose prose-more" id="prologue-more" hidden>
+        {rest_html}
+        </div>
+        <div class="prologue-toggle-wrap">
+          <button type="button" class="btn btn-ghost prologue-toggle" id="prologue-toggle" aria-expanded="false" aria-controls="prologue-more">Read the full prologue <span class="toggle-arrow" aria-hidden="true">↓</span></button>
+          <p class="prologue-toggle-note" id="prologue-toggle-note">Showing the opening — tap to read all {PROLOGUE_WORDS} words.</p>
         </div>
         <div class="paper-end" aria-hidden="true"><span></span><b>❄</b><span></span></div>
-        <p class="prologue-foot">End of prologue — Chapter One begins on launch day.<br><a class="text-link" href="#contest">Now pitch an idea for Hearthline #2 →</a></p>
+        <p class="prologue-foot">End of prologue — Chapter One begins on launch day.<br><a class="text-link" href="#event">Now pitch an idea for Hearthline #2 →</a></p>
       </article>
     </div>
   </section>
 
-  <!-- 2b · MEET THE PEOPLE OF HEARTHLINE -->
-  <section class="section people" id="people" aria-labelledby="people-heading">
+  <!-- 3 · CHARACTERS -->
+  <section class="characters scene-cream" id="characters" aria-labelledby="characters-heading">
+    <div class="wash-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <header class="section-head">
-        <p class="eyebrow dark">The People of Hearthline</p>
-        <h2 id="people-heading">Meet the People of Hearthline</h2>
-        <p class="section-sub">Five faces from the town that raised Mira — spoiler-free. No plot turns, no endings: just the people, and a small story from before their story starts.</p>
+      <header class="sec-head center">
+        <p class="eyebrow amber">The People of Hearthline</p>
+        <h2 id="characters-heading">Meet the People of <span class="script dark-script">Hearthline</span></h2>
+        <p class="lede">Five faces from the town that raised Mira — spoiler-free, one line each.</p>
       </header>
-      <div class="people-grid">{cast_html}
+      <div class="cast-grid">{cast_html}
       </div>
-      <p class="people-note">Spoiler-free introductions drawn from <em>A Bakery Called Spring</em>. The rest of them you'll have to meet in the book.</p>
     </div>
   </section>
 
-  <!-- 3 · BOM BAKERY KEEPSAKES -->
-  <section class="section keepsakes" id="keepsakes" aria-labelledby="keepsakes-heading">
+  <!-- 4 · LOOKBOOK / PHOTOCARDS -->
+  <section class="lookbook dark" id="lookbook" aria-labelledby="lookbook-heading">
     <div class="wrap">
-      <header class="section-head">
-        <p class="eyebrow dark">Bom Bakery Keepsakes</p>
-        <h2 id="keepsakes-heading">Two recipes from Halmoni's index card box</h2>
-        <p class="section-sub">Snow buns for the shortest day of the year, and a yuja cream brioche for the morning after. Both are free to make — and the whole pack prints as a keepsake PDF you can cut out and keep.</p>
+      <header class="sec-head center light">
+        <p class="eyebrow gold">Fashion Photocards · Collection 01</p>
+        <h2 id="lookbook-heading">The <span class="script">Lookbook</span></h2>
+        <p class="lede">Six collectible photocards — Mira and Grady in Winter, Seoul and Summer. No faces, only backs and silhouettes: keep imagining them.</p>
       </header>
-      <div class="recipes">{recipes_html}
+
+      <div class="filters" id="lookbook-filters" role="group" aria-label="Filter photocards">{filter_html}</div>
+
+      <div class="lookbook-grid" id="lookbook-grid">{photo_html}
+      </div>
+      <p class="lookbook-note">Tap any card to enlarge. <span aria-hidden="true">·</span> Filters: All · Mira · Grady · Winter · Seoul · Summer</p>
+    </div>
+  </section>
+
+  <!-- 5 · POSTCARDS / KEEPSAKE PDF PREVIEW -->
+  <section class="postcards" id="postcards" aria-labelledby="postcards-heading">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow amber">Free Printable · Keepsake PDF</p>
+        <h2 id="postcards-heading">Postcards &amp; <span class="script dark-script">Bookmarks</span></h2>
+        <p class="lede">Three real pages from the free keepsake PDF — two winter bookmarks and both Bom Bakery recipe cards.</p>
+      </header>
+
+      <div class="postcard-grid">{preview_html}
       </div>
 
-      <aside class="keepsake-pack" aria-labelledby="pack-heading">
+      <div class="pack-cta">
         <div class="pack-copy">
-          <p class="eyebrow gold">Printable freebie · PDF</p>
-          <h3 id="pack-heading">Hearthline Winter Bookmark &amp; Recipe Cards</h3>
-          <p>One PDF to print at home on US Letter or A4: <strong>two winter bookmarks</strong> to cut out, plus <strong>both Bom Bakery recipe cards</strong> ready for the kitchen wall or a recipe box. Print at 100%, cut along the dotted lines.</p>
-          <ul class="pack-list">
-            <li>Bookmark I — <em>The Long Night</em>, 88.7 The Hearth</li>
-            <li>Bookmark II — <em>The second snow falls on what you choose</em></li>
-            <li>Recipe card — Grandmother's Snow Buns</li>
-            <li>Recipe card — Warm Yuja Cream Brioche</li>
-          </ul>
-          <div class="pack-actions">
-            <a class="btn btn-primary" href="{PDF_PATH}" download>Download the free PDF</a>
-            <span class="pack-meta">3 pages · no sign-up · no QR codes</span>
-          </div>
+          <p class="pack-title">Hearthline Winter Bookmark &amp; Recipe Cards</p>
+          <p class="pack-meta">3 pages <span aria-hidden="true">·</span> US Letter &amp; A4 <span aria-hidden="true">·</span> print at 100% <span aria-hidden="true">·</span> no sign-up <span aria-hidden="true">·</span> no QR codes</p>
         </div>
-        <div class="pack-art" aria-hidden="true">
-          <div class="mini-bookmark bm-1"><span>88.7</span><em>The Long Night</em></div>
-          <div class="mini-bookmark bm-2"><span>Bom</span><em>Spring</em></div>
-        </div>
-      </aside>
+        <a class="btn btn-primary" href="{PDF_PATH}" download>Download the free PDF</a>
+      </div>
     </div>
   </section>
 
-  <!-- 4 · 88.7 THE HEARTH MOODBOARD -->
-  <section class="section hearth" id="hearth" aria-labelledby="hearth-heading">
+  <!-- 6 · RADIO / 88.7 THE HEARTH -->
+  <section class="radio dark" id="radio" aria-labelledby="radio-heading">
     <div class="wrap">
-      <header class="section-head light">
+      <header class="sec-head center light">
         <p class="eyebrow gold">88.7 FM · The Hearth</p>
-        <h2 id="hearth-heading">The Long Night — an after-midnight moodboard</h2>
-        <p class="section-sub">Tuesdays and Fridays, ten p.m. to midnight, from the old Grange school annex. Weather, lost dogs, one last song — and then the night line.</p>
+        <h2 id="radio-heading">The <span class="script">Long Night</span></h2>
+        <p class="lede">Tuesdays and Fridays, ten p.m. to midnight, from the old Grange school annex. Weather, lost dogs, one last song — and then the night line.</p>
       </header>
 
-      <div class="hearth-grid">
+      <div class="radio-grid">
         <div class="radio-card">
           <div class="radio-top">
             <span class="radio-band">FM</span>
@@ -523,43 +483,80 @@ def build_index():
       </div>
 
       <aside class="epilogue-teaser" aria-labelledby="epilogue-heading">
-        <div class="epilogue-badge" aria-hidden="true">Bonus</div>
         <div class="epilogue-copy">
-          <p class="eyebrow gold">Bonus Epilogue: One Year Later</p>
+          <p class="eyebrow gold">Bonus Epilogue · One Year Later</p>
           <h3 id="epilogue-heading">A second Longest Night — coming with the book launch</h3>
-          <p>One year on, the lanterns go up on Main Street again. The bonus epilogue closes the story, and it ships with the launch-day edition on <strong>December 27, 2026</strong>.</p>
+          <p>One year on, the lanterns go up on Main Street again. The bonus epilogue ships with the launch-day edition on <strong>December 27, 2026</strong>.</p>
         </div>
         <div class="epilogue-date" aria-hidden="true"><span>DEC</span><b>27</b><span>2026</span></div>
       </aside>
     </div>
   </section>
 
-  <!-- 5 · READER CONTEST -->
-  <section class="section contest" id="contest" aria-labelledby="contest-heading">
+  <!-- 7 · EVENT / READER INVITATION -->
+  <section class="event" id="event" aria-labelledby="event-heading">
     <div class="wrap">
-      <header class="section-head">
-        <p class="eyebrow dark">Reader Contest · Free to enter</p>
-        <h2 id="contest-heading">Pitch an Idea for <em>Hearthline #2</em></h2>
-        <p class="section-sub">Hearthline #2 is next winter's book, and most of it is still blank snow. One detail in it could come from you: a café menu item, a prop, a character's name, or a whole trope.</p>
+      <header class="sec-head center">
+        <p class="eyebrow amber">Reader Invitation · Free to Enter</p>
+        <h2 id="event-heading">Pitch an Idea for <span class="script dark-script">Hearthline #2</span></h2>
+        <p class="lede">Hearthline #2 is next winter's book, and most of it is still blank snow. One detail in it could come from you.</p>
       </header>
 
-      <div class="rewards">
-        <div class="reward">
+      <div class="ticket" role="group" aria-label="Reader invitation ticket">
+        <div class="ticket-main">
+          <p class="ticket-kicker">Hearthline Reader Invitation</p>
+          <p class="ticket-title">Pitch <em>Hearthline #2</em></p>
+          <p class="ticket-sub">A café menu item, a prop, a name, a trope — one detail from you in next winter's book.</p>
+          <ul class="ticket-meta">
+            <li><span>Admit</span><b>One Reader</b></li>
+            <li><span>Entry</span><b>Free</b></li>
+            <li><span>Doors</span><b>Dec 27, 2026</b></li>
+            <li><span>Series</span><b>Hearthline #2</b></li>
+          </ul>
+        </div>
+        <div class="ticket-stub" aria-hidden="true">
+          <span class="stub-top">Admit One</span>
+          <span class="stub-big">H2</span>
+          <span class="stub-no">No. 0001</span>
+          <span class="stub-foot">88.7 The Hearth</span>
+        </div>
+      </div>
+
+      <ol class="steps" aria-label="How the invitation works">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">1</span>
+          <h3>Choose the idea</h3>
+          <p>Café menu item, prop, character name or trope idea.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">2</span>
+          <h3>Write a one-line pitch</h3>
+          <p>Give it a name and one or two sentences — 280 characters at most.</p>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">3</span>
+          <h3>Submit on launch day</h3>
+          <p>Copy your pitch card and email it in from December 27, 2026.</p>
+        </li>
+      </ol>
+
+      <div class="rewards" aria-label="Three rewards">
+        <article class="reward">
           <span class="reward-no" aria-hidden="true">01</span>
-          <h3>Name in <em>Hearthline #2</em> Acknowledgments</h3>
-          <p>If your pitch makes it into the book, your name — or your initials — gets printed in the Acknowledgments.</p>
-        </div>
-        <div class="reward">
+          <h3>Your name in <em>Hearthline #2</em> Acknowledgments</h3>
+          <p>If your pitch makes it into the book, your name — or your initials — is printed in the Acknowledgments.</p>
+        </article>
+        <article class="reward">
           <span class="reward-no" aria-hidden="true">02</span>
-          <h3>Early ARC Reader Access</h3>
-          <p>Winners receive an advance reader copy of <em>Hearthline #2</em> before anyone else reads it.</p>
-        </div>
-        <div class="reward">
+          <h3>Free ARC of <em>Hearthline #2</em></h3>
+          <p>Winners receive an advance reader copy before anyone else reads it.</p>
+        </article>
+        <article class="reward">
           <span class="reward-no" aria-hidden="true">03</span>
-          <h3>Printable Winter Bookmark PDF</h3>
-          <p>Every reader can download the winter bookmark and recipe card pack right now — free, no entry needed.</p>
-          <a class="text-link" href="{PDF_PATH}" download>Get the bookmark PDF →</a>
-        </div>
+          <h3>Printable winter bookmark &amp; recipe PDF</h3>
+          <p>Free for every reader right now — no entry needed.</p>
+          <a class="text-link" href="{PDF_PATH}" download>Get the keepsake PDF →</a>
+        </article>
       </div>
 
       <div class="categories">
@@ -666,15 +663,34 @@ def build_index():
     <nav class="footer-nav" aria-label="Footer">
       <a href="#book">The Book</a>
       <a href="#prologue">Prologue</a>
-      <a href="#people">The People</a>
-      <a href="#keepsakes">Keepsakes</a>
-      <a href="#hearth">88.7 The Hearth</a>
-      <a href="#contest">Pitch #2</a>
+      <a href="#characters">Characters</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#postcards">Postcards</a>
+      <a href="#radio">Radio</a>
+      <a href="#event">Event</a>
     </nav>
     <p class="footer-bridge">Enjoyed the Korean warmth &amp; late-night soundtrack mood? <a href="{BRIDGE_URL}" rel="noopener">Explore K-POP INC. DAILY →</a></p>
     <p class="footer-legal">© 2026 Vivienne Seo · Hearthline · All rights reserved. Kindle &amp; paperback editions arrive December 27, 2026.</p>
   </div>
 </footer>
+
+<!-- Shared lightbox for photocards & PDF previews -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-backdrop" data-lb-close></div>
+  <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close viewer">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="assets/photocards/mira-01-winter-editorial.webp" alt="">
+      <figcaption>
+        <span class="lightbox-count" id="lightbox-count"></span>
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-sub"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+  </div>
+</div>
 
 <script src="assets/site.js" defer></script>
 {ANALYTICS}
@@ -691,16 +707,19 @@ def build_index():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — A Bakery Called Spring</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a2029">
+<meta name="theme-color" content="#0a1c22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="not-found-page">
 <main class="not-found">
-  <p class="eyebrow gold">88.7 The Hearth · Lost &amp; found</p>
-  <h1>This page is snowed in.</h1>
-  <p>We looked down every aisle of the hardware store and couldn't find that page. The night line is still open, though — head back to the book.</p>
-  <a class="btn btn-primary" href="/">Back to A Bakery Called Spring</a>
+  <div class="not-found-bg" aria-hidden="true"></div>
+  <div class="not-found-card">
+    <p class="eyebrow gold">88.7 The Hearth · Lost &amp; found</p>
+    <h1>This page is snowed in.</h1>
+    <p>We looked down every aisle of the hardware store and couldn't find that page. The night line is still open, though — head back to the book.</p>
+    <a class="btn btn-primary" href="/">Back to A Bakery Called Spring</a>
+  </div>
 </main>
 {ANALYTICS}
 </body>

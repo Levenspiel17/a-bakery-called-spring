@@ -1,21 +1,29 @@
-# A Bakery Called Spring — official keepsake site
+# A Bakery Called Spring — official keepsake site (v2)
 
 Static one-page site for ***A Bakery Called Spring*** (Hearthline #1, Book One) by **Vivienne Seo** — a closed-door small-town winter second chance romance.
 
 - **Live:** https://a-bakery-called-spring.vercel.app/
 - **Launch:** Amazon Kindle & Paperback — December 27, 2026
+- **v2 redesign (2026-12-24):** "warm winter magazine" — less text, more visuals, deep teal · amber · cream matching the Option A cover.
 
 ## What is on the page
 
-1. **Hero** — Option A cover, title, hook, `Read the Prologue` / `Pitch Hearthline #2 Idea`, and a `Coming Soon on Amazon Kindle & Paperback` launch pill.
-2. **Free Prologue** — *Prologue — Before the Second Snow*: the original 785-word prologue *The Night the Radio Stayed On* (Grady's POV, five winters before Chapter One), full text on the page.
-3. **Meet the People of Hearthline** — five spoiler-free character cards (Mira Cho, Grady Hale, Young-hee "Halmoni" Cho, Josie Hale, Wendell "Wend" Pike): role, one-line personality, likes, habit and a 2–3 sentence mini episode from before the story. Typographic monograms and line icons only — no portraits.
-4. **Bom Bakery Keepsakes** — two recipe cards (*Grandmother's Snow Buns*, *Warm Yuja Cream Brioche*) and a free printable PDF: `downloads/hearthline-winter-bookmark-and-recipe-cards.pdf` (3 pages, US Letter/A4: two winter bookmarks + both recipe cards to cut out; no QR codes).
-5. **88.7 The Hearth — The Long Night moodboard** — radio card with tonight's Hearthline weather, the night-line question, an imagined cassette (Side A / Side B, fictional tracks only) and the bonus epilogue teaser (*One Year Later — coming with the book launch*).
-6. **Reader Contest — Pitch an Idea for Hearthline #2** — free to enter; three rewards; four pitch categories; examples; a pitch-card builder saved in `localStorage` with a copy button. Honest notice: this static page has no form server and nothing is sent; the submissions inbox address opens with the launch on December 27, 2026.
-7. **Footer** — one-line bridge to K-POP INC. DAILY (`utm_source=hearthline_site&utm_medium=footer&utm_campaign=bakery_called_spring`).
+1. **Sticky header + scroll bar** — `The Book · Prologue · Characters · Lookbook · Postcards · Radio · Event` with smooth anchor scrolling, scroll-spy highlight, and a mobile hamburger menu.
+2. **The Book (hero)** — Option A cover, title, hook, chips, `Read the Prologue` / `Pitch Hearthline #2 Idea`, launch pill, snow canvas.
+3. **Prologue — Before the Second Snow** — warm book-mood background (`art-b`: frosted bakery window, cocoa, snow buns, radio) with a cream paper card. Collapsible: the opening is shown, `Read the full prologue` reveals all 610 words. The text is aligned to the final 24-chapter manuscript: longest night, call at **11:52**, tape line *"The oven. I'd carry out the oven. It's not even mine anymore. It's called Bom."*, 41 seconds, *WINTER CALLER — DEC 21* in Grady's handwriting, and it is **not** aired for five years (the first airing is `ch08` — *Voices We Kept*).
+4. **Characters** — faint Main Street illustration wash + five cast cards (Mira, Grady, Halmoni, Josie, Wend), each reduced to role + one-line hook.
+5. **Lookbook** — six fashion photocards (`mira-01..03`, `grady-01..03`, WebP) with filter tabs `All / Mira / Grady / Winter / Seoul / Summer` and a click-to-enlarge lightbox (prev/next, keyboard, Esc, backdrop close).
+6. **Postcards & Bookmarks** — the real pages of the free keepsake PDF (`assets/previews/pdf-p1..3.webp`) shown as three photo-print cards with a lightbox and the download button (`downloads/hearthline-winter-bookmark-and-recipe-cards.pdf`).
+7. **The Long Night — 88.7 The Hearth** — radio card (weather, lost dog), the night-line question, imagined cassette (Side A / Side B, fictional tracks), bonus epilogue teaser (Dec 27, 2026).
+8. **Event — Pitch an Idea for Hearthline #2** — gold-bordered deep-teal invitation ticket with a numbered stub, 3 numbered steps (choose → one-line pitch → submit on launch day), 3 reward cards, four pitch categories, examples, the pitch-card builder (`localStorage` + copy, no network calls), and an honest note that the page has no form server and submissions open December 27, 2026.
+9. **Footer** — one-line bridge to K-POP INC. DAILY (`utm_source=hearthline_site&utm_medium=footer&utm_campaign=bakery_called_spring`).
 
-Vercel Web Analytics (free Hobby, cookie-free) snippet is included in `index.html` and `404.html`; Web Analytics was enabled on the project on 2026-12-24.
+Vercel Web Analytics (free Hobby, cookie-free) snippet is included in `index.html` and `404.html`.
+
+## Brand rules kept
+
+- `Levenspiel ESP`, `Eunseok Park` and any previous-book mention: **0** (only the single `K-POP INC. DAILY` footer bridge line).
+- `Vivienne Seo` only. Deep teal · amber · cream palette from the Option A cover. Free Vercel Hobby static deploy.
 
 ## Files
 
@@ -23,27 +31,36 @@ Vercel Web Analytics (free Hobby, cookie-free) snippet is included in `index.htm
 index.html            generated by build.py
 404.html · robots.txt · sitemap.xml
 build.py              rebuilds index.html + 404 + robots + sitemap from content/prologue.md
+prepare_assets.py     converts art / photocards / PDF pages to WebP (reads ../romance-seoul-2026/hybrid-book1/)
 build_pdf.py          rebuilds downloads/hearthline-winter-bookmark-and-recipe-cards.pdf (reportlab)
 content/prologue.md   prologue source (Markdown-lite: # title, *dateline*, *italic*)
 assets/style.css      all styles (deep teal · amber · cream; 390px / 1280px responsive)
-assets/site.js        snowfall canvas + pitch-card builder (no dependencies, no network calls)
+assets/site.js        snowfall · header/scroll-spy · prologue toggle · lookbook filter · lightbox · pitch builder
 assets/cover.jpg      900×1440 web cover from the Option A cover art
+assets/art/           main-street.webp (characters wash) · window-night.webp (prologue scene)
+assets/photocards/    6 photocards (WebP, 1080×1350, alpha kept)
+assets/previews/      pdf-p1..3.webp (rendered pages of the keepsake PDF)
 assets/favicon.svg
 fonts/                woff2 subsets (Playfair Display, Cormorant Garamond, Pinyon Script, Montserrat — OFL)
 downloads/            the printable bookmark + recipe card PDF
-verify/verify_site.py local Playwright QA (390×844 and 1280×900) — output in verify/local/
+verify/verify_v2.py   Playwright QA (1280×900 + 390×844, local or live)
 ```
 
 ## Rebuild
 
 ```bash
-python3 build.py        # index.html, 404.html, robots.txt, sitemap.xml
-python3 build_pdf.py    # downloads/hearthline-winter-bookmark-and-recipe-cards.pdf
-LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 verify/verify_site.py
+python3 prepare_assets.py   # optional: re-encode WebP assets from the book repo
+python3 build.py            # index.html, 404.html, robots.txt, sitemap.xml
+python3 build_pdf.py        # downloads/hearthline-winter-bookmark-and-recipe-cards.pdf (unchanged in v2)
+
+# QA (local server on 127.0.0.1:8792 → /workspace/verification/hearthline-site-v2-20261224)
+LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 verify/verify_v2.py local
+# QA against the deployed site
+LD_LIBRARY_PATH=/workspace/.local/sysroot/usr/lib/x86_64-linux-gnu python3 verify/verify_v2.py live
 ```
 
-`build_pdf.py` reads fonts from `../romance-seoul-2026/hybrid-book1/covers/fonts/` on the author's machine; the generated PDF is committed, so nothing else is needed to deploy.
+`prepare_assets.py` reads source images from `../romance-seoul-2026/hybrid-book1/` on the author's machine; the generated WebP files are committed, so nothing else is needed to deploy.
 
 ## Deploy
 
-Static site on Vercel (Hobby, free): repository root is the site root, no build step.
+Static site on Vercel (Hobby, free): repository root is the site root, no build step. Push to `main` → automatic production deploy.
