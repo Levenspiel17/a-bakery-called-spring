@@ -15,7 +15,7 @@ Static one-page site for ***A Bakery Called Spring*** (Hearthline #1, Book One) 
 6. **Reader Contest — Pitch an Idea for Hearthline #2** — free to enter; three rewards; four pitch categories; examples; a pitch-card builder saved in `localStorage` with a copy button. Honest notice: this static page has no form server and nothing is sent; the submissions inbox address opens with the launch on December 27, 2026.
 7. **Footer** — one-line bridge to K-POP INC. DAILY (`utm_source=hearthline_site&utm_medium=footer&utm_campaign=bakery_called_spring`).
 
-Vercel Web Analytics (free Hobby, cookie-free) snippet is included in `index.html` and `404.html`.
+Vercel Web Analytics (free Hobby, cookie-free) snippet is included in `index.html` and `404.html`; Web Analytics was enabled on the project on 2026-12-24.
 
 ## Files
 
