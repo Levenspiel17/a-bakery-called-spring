@@ -2,6 +2,7 @@
 """Build the static site for 《A Bakery Called Spring》 (Hearthline #1) by Vivienne Seo.
 
 v2 — warm winter magazine redesign (2026-12-24).
+v3 — Kindle eBook live (Amazon) + Special Illustrated Edition preview (2026-12-27).
 
 Reads:
   content/prologue.md  — the original free prologue
@@ -16,8 +17,10 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://a-bakery-called-spring.vercel.app/"
+AMAZON_URL = "https://www.amazon.com/dp/B0HXXV5MGC"
 BRIDGE_URL = "https://kpop-inc-daily.vercel.app/?utm_source=hearthline_site&utm_medium=footer&utm_campaign=bakery_called_spring"
 PDF_PATH = "downloads/hearthline-winter-bookmark-and-recipe-cards.pdf"
+ILLUSTRATED_SPEC = "1990s Korean sunjeong manhwa ink-and-screentone style · 24 full-chapter black & white illustrations · 196 pages · 5 × 8 in paperback"
 
 ANALYTICS = """<!-- Vercel Web Analytics (free Hobby) -->
 <script>
@@ -149,6 +152,18 @@ FILTERS = [
     ("winter", "Winter"), ("seoul", "Seoul"), ("summer", "Summer"),
 ]
 
+ILLUSTRATED_GALLERY = [
+    {"file": "cover-special.webp", "w": 640, "h": 1025, "kicker": "The Book",
+     "title": "Special Illustrated Edition — front cover", "sub": "Paperback · 5 × 8 in · 196 pages",
+     "alt": "Front cover of the Special Illustrated Edition: snowy Main Street at blue hour, warm bakery windows, a figure carrying a lantern, and a gold SPECIAL ILLUSTRATED EDITION badge."},
+    {"file": "sample-ch09-p067.webp", "w": 600, "h": 960, "kicker": "Page 67",
+     "title": "Chapter Nine — The Girl Who Left", "sub": "Mira · Thursday, December 17",
+     "alt": "Page 67 of the Special Illustrated Edition: a black-and-white manhwa panel of Mira and Grady at the bakery table with a speech balloon, above the novel prose."},
+    {"file": "sample-ch22-p167.webp", "w": 600, "h": 960, "kicker": "Page 167",
+     "title": "Chapter Twenty-Two — Live from Bom", "sub": "Grady · Thursday, December 31 · 10 p.m. – midnight",
+     "alt": "Page 167 of the Special Illustrated Edition: a black-and-white manhwa panel of Grady at the microphone and Mira in her apron, the whole town watching from the bakery."},
+]
+
 PREVIEWS = [
     {"file": "pdf-p1.webp", "no": "01", "title": "Two winter bookmarks",
      "sub": "The Long Night · Bom, like home with a B", "alt": "Page 1 of the keepsake PDF: two winter bookmarks to cut out."},
@@ -220,6 +235,23 @@ def photocard(p, idx):
           </button>"""
 
 
+def illus_card(p, idx):
+    return f"""
+          <figure class="illus-item">
+            <button type="button" class="illus-btn" data-lb-group="illustrated" data-lb-index="{idx}"
+                    data-title="{html.escape(p['title'])}" data-sub="{html.escape(p['sub'])}"
+                    aria-label="Enlarge {html.escape(p['title'])}">
+              <img src="assets/illustrated/{p['file']}" width="{p['w']}" height="{p['h']}" loading="lazy" alt="{html.escape(p['alt'])}">
+              <span class="illus-zoom" aria-hidden="true">View page</span>
+            </button>
+            <figcaption>
+              <span class="illus-kicker">{html.escape(p['kicker'])}</span>
+              <strong>{html.escape(p['title'])}</strong>
+              <span>{html.escape(p['sub'])}</span>
+            </figcaption>
+          </figure>"""
+
+
 def preview_card(p, idx):
     return f"""
           <figure class="postcard">
@@ -253,6 +285,7 @@ def build_index():
         for key, label in FILTERS
     )
     preview_html = "".join(preview_card(p, i) for i, p in enumerate(PREVIEWS))
+    illus_html = "".join(illus_card(p, i) for i, p in enumerate(ILLUSTRATED_GALLERY))
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -260,7 +293,7 @@ def build_index():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Bakery Called Spring — A Hearthline Novel by Vivienne Seo</title>
-<meta name="description" content="A Bakery Called Spring: a closed-door small-town winter second chance romance by Vivienne Seo (Hearthline #1). Read the free prologue, browse the lookbook, print the winter keepsake PDF, and pitch an idea for Hearthline #2. Coming soon on Amazon Kindle & Paperback — December 27, 2026.">
+<meta name="description" content="A Bakery Called Spring: a closed-door small-town winter second chance romance by Vivienne Seo (Hearthline #1). Now live on Amazon Kindle ($4.99 · Kindle Unlimited · KDP Select). Read the free prologue, browse the lookbook, print the winter keepsake PDF, and preview the Special Illustrated Edition paperback — coming soon.">
 <meta name="author" content="Vivienne Seo">
 <meta name="theme-color" content="#0a1c22">
 <link rel="canonical" href="{SITE_URL}">
@@ -272,7 +305,7 @@ def build_index():
 <meta property="og:image" content="{SITE_URL}assets/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A Bakery Called Spring — A Hearthline Novel by Vivienne Seo">
-<meta name="twitter:description" content="A small-town winter second chance romance. Read the free prologue and meet the people of Hearthline.">
+<meta name="twitter:description" content="Now live on Amazon Kindle. A small-town winter second chance romance — read the free prologue and preview the Special Illustrated Edition.">
 <meta name="twitter:image" content="{SITE_URL}assets/cover.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/playfair-display-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -293,6 +326,7 @@ def build_index():
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Sections of this page">
       <a href="#book">The Book</a>
+      <a href="#editions">Editions</a>
       <a href="#prologue">Prologue</a>
       <a href="#characters">Characters</a>
       <a href="#lookbook">Lookbook</a>
@@ -330,10 +364,15 @@ def build_index():
           <li>No cliffhanger</li>
         </ul>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#prologue">Read the Prologue</a>
+          <a class="btn btn-primary" href="{AMAZON_URL}" target="_blank" rel="noopener">Buy on Amazon Kindle · $4.99</a>
+          <a class="btn btn-secondary" href="#prologue">Read the Prologue</a>
           <a class="btn btn-secondary" href="#event">Pitch Hearthline #2 Idea</a>
         </div>
-        <p class="launch-pill"><span class="pulse-dot" aria-hidden="true"></span><span>Coming Soon on Amazon Kindle &amp; Paperback</span><span class="pill-sep" aria-hidden="true">·</span><span>Launch day, December 27, 2026</span></p>
+        <p class="launch-pill is-live">
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Kindle eBook · LIVE</span>
+          <span class="pill-sep" aria-hidden="true">·</span><span>$4.99 · Kindle Unlimited · KDP Select</span>
+        </p>
+        <p class="hero-note"><a class="text-link light" href="#editions">New — the Special Illustrated Edition paperback, coming soon →</a></p>
       </div>
     </div>
     <div class="hero-foot" aria-hidden="true">
@@ -341,7 +380,73 @@ def build_index():
     </div>
   </section>
 
-  <!-- 2 · FREE PROLOGUE (art background + collapsible paper card) -->
+  <!-- 2 · EDITIONS — KINDLE LIVE + SPECIAL ILLUSTRATED EDITION (COMING SOON) -->
+  <section class="editions scene-cream" id="editions" aria-labelledby="editions-heading">
+    <div class="wrap">
+      <header class="sec-head center">
+        <p class="eyebrow amber">The Book · Two Editions</p>
+        <h2 id="editions-heading">One Story, Two Ways to <span class="script dark-script">Hold It</span></h2>
+        <p class="lede">The complete novel is live now on Amazon Kindle — and the 1990s Korean sunjeong manhwa–style Special Illustrated Edition paperback is on its way.</p>
+      </header>
+
+      <div class="edition-grid">
+        <article class="edition-card edition-live">
+          <div class="edition-top">
+            <span class="edition-kind">Kindle eBook</span>
+            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+          </div>
+          <h3 class="edition-name">A Bakery Called Spring <span>Kindle Edition — pure cozy prose</span></h3>
+          <p class="edition-desc">The complete novel in its plain, cozy form — 24 chapters, 38,000 words, closed-door slow burn. Read it on your phone, tablet, or Kindle.</p>
+          <ul class="edition-facts">
+            <li><b>$4.99</b><span>Kindle price</span></li>
+            <li><b>Kindle Unlimited</b><span>Read free in KU</span></li>
+            <li><b>KDP Select</b><span>Kindle eBook</span></li>
+          </ul>
+          <a class="btn btn-primary" href="{AMAZON_URL}" target="_blank" rel="noopener">Buy on Amazon Kindle</a>
+          <p class="edition-fine">$4.99 · Kindle Unlimited · KDP Select · Live now on Amazon</p>
+        </article>
+
+        <article class="edition-card edition-illustrated">
+          <div class="edition-top">
+            <span class="edition-kind">Paperback · 5 × 8 in</span>
+            <span class="soon-badge">Coming Soon</span>
+          </div>
+          <h3 class="edition-name">Special Illustrated Edition</h3>
+          <p class="edition-desc">The same complete novel, reimagined as a 1990s Korean sunjeong manhwa — ink panels, speech balloons and screentone narration woven into the pages.</p>
+          <ul class="edition-facts">
+            <li><b>24</b><span>Chapter illustrations</span></li>
+            <li><b>196</b><span>Pages · black &amp; white</span></li>
+            <li><b>5 × 8 in</b><span>Paperback</span></li>
+          </ul>
+          <p class="edition-fine">Black &amp; white interior · paperback collector's edition · coming soon</p>
+          <a class="text-link" href="#illustrated">Preview the pages inside →</a>
+        </article>
+      </div>
+
+      <div class="illus-block" id="illustrated">
+        <div class="illus-head">
+          <p class="eyebrow amber">A First Look Inside</p>
+          <h3>Special Illustrated Edition <span class="soon-badge">Coming Soon</span></h3>
+        </div>
+        <div class="illus-grid">{illus_html}
+        </div>
+        <p class="illus-caption">{html.escape(ILLUSTRATED_SPEC)}</p>
+      </div>
+
+      <div class="edition-story">
+        <p class="eyebrow amber">About the Book</p>
+        <h3>A Hearthline Novel · Book One</h3>
+        <div class="story-copy">
+          <p>She came home to sell her grandmother's bakery before the New Year. He's the small-town radio host who's been waiting for the second snow — and he's already in love with her voice.</p>
+          <p>Han Mira Cho left Hearthline, Washington ten years ago. Now she's back for two weeks to settle her halmoni's bakery, Bom, and sell the brick building on Main Street before the New Year — but Halmoni promised the whole town snow buns for the Longest Night festival, and Mira has never broken a promise.</p>
+          <p>Snowed in at the bakery, trading repairs for flour, falling for each other one late-night call at a time, they have until the solstice to decide what the tape was worth — and whether the second snow can be a second chance.</p>
+        </div>
+        <p class="edition-imprint">Hearthline · Vivienne Seo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · FREE PROLOGUE (art background + collapsible paper card) -->
   <section class="prologue scene" id="prologue" aria-labelledby="prologue-heading">
     <div class="scene-bg" aria-hidden="true"></div>
     <div class="wrap">
@@ -662,6 +767,7 @@ def build_index():
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="#book">The Book</a>
+      <a href="#editions">Editions</a>
       <a href="#prologue">Prologue</a>
       <a href="#characters">Characters</a>
       <a href="#lookbook">Lookbook</a>
@@ -670,7 +776,7 @@ def build_index():
       <a href="#event">Event</a>
     </nav>
     <p class="footer-bridge">Enjoyed the Korean warmth &amp; late-night soundtrack mood? <a href="{BRIDGE_URL}" rel="noopener">Explore K-POP INC. DAILY →</a></p>
-    <p class="footer-legal">© 2026 Vivienne Seo · Hearthline · All rights reserved. Kindle &amp; paperback editions arrive December 27, 2026.</p>
+    <p class="footer-legal">© 2026 Vivienne Seo · Hearthline · All rights reserved. Kindle eBook live now on Amazon · Special Illustrated Edition paperback coming soon.</p>
   </div>
 </footer>
 
@@ -730,7 +836,7 @@ def build_index():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url><loc>{SITE_URL}</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
+        f"  <url><loc>{SITE_URL}</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n"
         f"</urlset>\n",
         encoding="utf-8",
     )
