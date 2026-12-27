@@ -386,17 +386,17 @@ def build_index():
       <header class="sec-head center">
         <p class="eyebrow amber">The Book · Two Editions</p>
         <h2 id="editions-heading">One Story, Two Ways to <span class="script dark-script">Hold It</span></h2>
-        <p class="lede">The complete novel is live now on Amazon Kindle — and the 1990s Korean sunjeong manhwa–style Special Illustrated Edition paperback is on its way.</p>
+        <p class="lede">Originally written as a text-only novel, it's live now on Amazon Kindle — and a limited Special Illustrated Edition paperback, with 24 black-and-white manhwa illustrations added, is on its way.</p>
       </header>
 
       <div class="edition-grid">
         <article class="edition-card edition-live">
           <div class="edition-top">
-            <span class="edition-kind">Kindle eBook</span>
-            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+            <span class="edition-kind">Standard Edition</span>
+            <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Kindle eBook · LIVE</span>
           </div>
-          <h3 class="edition-name">A Bakery Called Spring <span>Kindle Edition — pure cozy prose</span></h3>
-          <p class="edition-desc">The complete novel in its plain, cozy form — 24 chapters, 38,000 words, closed-door slow burn. Read it on your phone, tablet, or Kindle.</p>
+          <h3 class="edition-name">A Bakery Called Spring <span>Kindle &amp; standard paperback — pure cozy prose</span></h3>
+          <p class="edition-desc">Originally written as a text-only novel: the Kindle eBook and the standard paperback are pure prose — 24 chapters, 38,000 words, closed-door slow burn. Read it on your phone, tablet, or Kindle.</p>
           <ul class="edition-facts">
             <li><b>$4.99</b><span>Kindle price</span></li>
             <li><b>Kindle Unlimited</b><span>Read free in KU</span></li>
@@ -409,16 +409,16 @@ def build_index():
         <article class="edition-card edition-illustrated">
           <div class="edition-top">
             <span class="edition-kind">Paperback · 5 × 8 in</span>
-            <span class="soon-badge">Coming Soon</span>
+            <span class="soon-badge limited-badge">Limited · Coming Soon</span>
           </div>
-          <h3 class="edition-name">Special Illustrated Edition</h3>
-          <p class="edition-desc">The same complete novel, reimagined as a 1990s Korean sunjeong manhwa — ink panels, speech balloons and screentone narration woven into the pages.</p>
+          <h3 class="edition-name">Special Illustrated Edition <span>Limited Edition Paperback — same story, 24 illustrated chapters</span></h3>
+          <p class="edition-desc">Normally, even the paperback is pure text only. This <strong>limited Special Illustrated Edition</strong> adds 24 full-chapter 1990s Korean sunjeong manhwa-style black &amp; white illustrations — ink panels, speech balloons and screentone narration woven into the pages.</p>
           <ul class="edition-facts">
             <li><b>24</b><span>Chapter illustrations</span></li>
             <li><b>196</b><span>Pages · black &amp; white</span></li>
             <li><b>5 × 8 in</b><span>Paperback</span></li>
           </ul>
-          <p class="edition-fine">Black &amp; white interior · paperback collector's edition · coming soon</p>
+          <p class="edition-fine">Limited edition · black &amp; white interior · paperback collector's edition · coming soon</p>
           <a class="text-link" href="#illustrated">Preview the pages inside →</a>
         </article>
       </div>

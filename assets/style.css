@@ -277,6 +277,11 @@ a { color: inherit; }
   padding: 6px 12px; border-radius: 999px;
   border: 1px solid rgba(19, 39, 46, .3); color: var(--ink-soft); background: rgba(19, 39, 46, .04);
 }
+.limited-badge {
+  border: 1px solid rgba(246, 199, 122, .42); color: var(--amber-300);
+  background: linear-gradient(180deg, var(--teal-700), var(--teal-900));
+  box-shadow: 0 6px 16px rgba(14, 42, 51, .26);
+}
 .hero-note { margin-top: 14px; }
 .hero-foot {
   position: relative; z-index: 2;
@@ -302,6 +307,7 @@ a { color: inherit; }
 .edition-name { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; color: var(--ink); }
 .edition-name span { display: block; margin-top: 6px; font-family: var(--font-body); font-style: italic; font-weight: 500; font-size: .62em; color: var(--ink-soft); }
 .edition-desc { font-family: var(--font-body); font-size: 1.12rem; line-height: 1.6; color: var(--ink-soft); }
+.edition-desc strong { font-weight: 600; color: var(--ink); }
 .edition-facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; padding: 14px 0; border-top: 1px solid rgba(196, 132, 60, .22); border-bottom: 1px solid rgba(196, 132, 60, .22); }
 .edition-facts li { display: flex; flex-direction: column; gap: 3px; }
 .edition-facts b { font-family: var(--font-serif); font-weight: 600; font-size: 1.06rem; line-height: 1.2; color: var(--ink); }
