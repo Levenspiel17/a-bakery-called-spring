@@ -308,6 +308,8 @@ a { color: inherit; }
   letter-spacing: .24em; text-transform: uppercase; color: rgba(247, 238, 220, .5);
 }
 
+.ja-keep { white-space: nowrap; }
+
 /* -------------------------------------------------------------- editions -- */
 .editions { padding: clamp(70px, 9vw, 118px) 0 clamp(60px, 8vw, 104px); }
 .edition-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); align-items: stretch; }
